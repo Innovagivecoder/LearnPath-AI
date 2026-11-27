@@ -1,10 +1,35 @@
+<div align="center">
+
 # 🎓 LearnPath AI
 
-### AI-Powered Personalized Course & Learning Path Recommendation Portal
+**Your skills. Your goals. Your learning journey.**
+
+AI-powered personalized course and learning path recommendation portal
+
+![React](https://img.shields.io/badge/React-Frontend-149ECA?logo=react&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=node.js&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white)
+![Python](https://img.shields.io/badge/Python-AI_Engine-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Microservice-009688?logo=fastapi&logoColor=white)
+
+[Features](#-key-features) · [Architecture](#-system-architecture) · [Quick start](#-installation-and-setup) · [AI engine](#-how-the-ai-recommendation-engine-works) · [Author](#-author)
+
+</div>
+
+---
 
 LearnPath AI is a full-stack web application that helps students identify skill gaps, discover relevant courses, and generate personalized learning paths based on their skills, interests, educational background, and career goals.
 
 The platform uses the MERN stack and a Python-based AI recommendation engine to provide personalized learning recommendations.
+
+## ✨ Why LearnPath AI?
+
+| Challenge | LearnPath AI approach |
+|---|---|
+| Too many courses to choose from | Rank courses by relevance to career goals |
+| Unclear skill requirements | Identify missing skills through profile and assessments |
+| No structured learning direction | Build prerequisite-aware learning paths |
+| Difficulty tracking improvement | Track course completion and incorporate feedback |
 
 ## 🚀 Key Features
 
@@ -120,12 +145,10 @@ Get-Service MongoDB
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/learnpath-ai.git
-cd learnpath-ai
+git clone https://github.com/Om-Prakash0/LearnPath-AI.git
+cd LearnPath-AI
 code .
 ```
-
-Replace YOUR_USERNAME with the repository owner's GitHub username.
 
 Alternatively, download the ZIP file, extract it, and open the project folder in VS Code.
 
