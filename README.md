@@ -1,43 +1,178 @@
-# LearnPath AI
+# 🎓 LearnPath AI
 
-AI-Powered Personalized Course & Learning Path Recommendation Portal
+### AI-Powered Personalized Course & Learning Path Recommendation Portal
 
-Academic project | KIET Group of Institutions | Om Prakash Yadav
+LearnPath AI is a full-stack web application that helps students identify skill gaps, discover relevant courses, and generate personalized learning paths based on their skills, interests, educational background, and career goals.
 
-A MERN application with a separate Python recommendation service. Learners identify skill gaps, take quizzes, discover courses and follow prerequisite-aware career roadmaps. Administrators manage users, taxonomy, reports and content; course managers curate content and assessments.
+The platform uses the MERN stack and a Python-based AI recommendation engine to provide personalized learning recommendations.
 
-## Architecture
+## 🚀 Key Features
+
+- Secure user registration and login using JWT
+- Role-based access control
+- Personalized learner dashboard
+- Learner profile management
+- AI-powered course recommendations
+- Skill-gap analysis
+- Personalized career roadmaps
+- Skill assessment quizzes
+- Course search, filtering and comparison
+- Prerequisite-based learning paths
+- Learning progress tracking
+- Course ratings and feedback
+- Administrator dashboard
+- Course manager dashboard
+- Course management using CRUD operations
+- CSV report generation
+- Responsive user interface
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Vite | Frontend development server |
+| CSS | UI design and responsiveness |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB | Database |
+| Mongoose | Database modeling |
+| Python | AI recommendation engine |
+| FastAPI | AI microservice |
+| Cosine Similarity | Course recommendation algorithm |
+| JWT | Authentication |
+| bcrypt | Password hashing |
+| Git & GitHub | Version control |
+| Postman | API testing |
+
+## 🏗️ System Architecture
 
 ```mermaid
-flowchart LR
-  A[React / Vite] -->|REST + JWT| B[Express / Node.js]
-  B -->|Mongoose| C[(MongoDB)]
-  B -->|JSON REST| D[Python FastAPI recommender]
+flowchart TD
+    A[React Frontend] <-->|REST API| B[Node.js and Express Backend]
+    B <-->|Mongoose| C[(MongoDB Database)]
+    B <-->|HTTP API| D[Python FastAPI AI Engine]
+    D --> E[Cosine Similarity]
+    D --> F[Skill Gap Analysis]
+    D --> G[Learning Path Generation]
 ```
 
-## Prerequisites
+## 📁 Project Structure
 
-- VS Code, Git, Node.js 22 LTS (18+ may work, Vite 6 requires a supported Node version), Python 3.10–3.12 recommended, MongoDB Community Server 5+ or Atlas.
-- Windows PowerShell instructions below. If PowerShell blocks npm scripts, use `npm.cmd` as shown. No paid API key is needed.
+```text
+LearnPath-AI/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── main.jsx
+│   │   └── style.css
+│   ├── index.html
+│   ├── package.json
+│   └── .env.example
+│
+├── backend/
+│   ├── server.js
+│   ├── models.js
+│   ├── catalog.js
+│   ├── seed.js
+│   ├── package.json
+│   └── .env.example
+│
+├── ai-engine/
+│   ├── main.py
+│   ├── test_main.py
+│   └── requirements.txt
+│
+├── docs/
+│   ├── API.md
+│   ├── TESTING.md
+│   ├── SRS-COVERAGE.md
+│   └── LearnPath.postman_collection.json
+│
+├── .vscode/
+├── .gitignore
+└── README.md
+```
 
-## Run locally in VS Code (Windows)
+## ⚙️ Prerequisites
 
-1. Extract the ZIP, open the **LearnPath-AI** directory in VS Code (File > Open Folder).
-2. Start MongoDB. If installed as a Windows service, check `Get-Service MongoDB`; in an elevated terminal use `Start-Service MongoDB` if stopped. Alternatively use Atlas and put its connection URI in `backend/.env`.
-3. Open three VS Code terminals using Terminal > New Terminal. Run these commands from the project root in each.
+Before running the project, install:
 
-**Terminal 1 — Python AI service**
+- Node.js 22 recommended
+- npm
+- Python 3.10 or above
+- MongoDB Community Server or MongoDB Atlas
+- Visual Studio Code
+- Git
+
+Verify installation:
+
+```powershell
+node -v
+npm.cmd -v
+py --version
+git --version
+Get-Service MongoDB
+```
+
+## 💻 Installation and Setup
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/learnpath-ai.git
+cd learnpath-ai
+code .
+```
+
+Replace YOUR_USERNAME with the repository owner's GitHub username.
+
+Alternatively, download the ZIP file, extract it, and open the project folder in VS Code.
+
+### Step 2: Start MongoDB
+
+Check the MongoDB service:
+
+```powershell
+Get-Service MongoDB
+```
+
+If MongoDB is stopped, run PowerShell as administrator:
+
+```powershell
+Start-Service MongoDB
+```
+
+### Step 3: Start the AI Engine (Terminal 1)
 
 ```powershell
 cd ai-engine
 py -3 -m venv .venv
+```
+
+Install Python dependencies:
+
+```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Start the AI microservice:
+
+```powershell
 .\.venv\Scripts\python.exe -m uvicorn main:app --port 8000
 ```
 
-If `py` is unavailable, use `python -m venv .venv` instead. Health: http://127.0.0.1:8000/health ; Swagger: http://127.0.0.1:8000/docs
+AI service documentation:
 
-**Terminal 2 — Backend**
+http://127.0.0.1:8000/docs
+
+Health check:
+
+http://127.0.0.1:8000/health
+
+### Step 4: Start the Backend (Terminal 2)
+
+Open a new terminal from the project root:
 
 ```powershell
 cd backend
@@ -45,22 +180,35 @@ Copy-Item .env.example .env
 npm.cmd install
 ```
 
-Open `backend/.env`, set `JWT_SECRET` to a unique random secret at least 32 characters, and change demo staff passwords if exposing this application. You can generate a random secret using:
+Generate a secure JWT secret:
 
 ```powershell
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-Paste the generated value into `.env`. Then:
+Open the backend `.env` file and replace the JWT_SECRET value with the generated secret.
+
+Use the remaining configuration provided in `.env.example`.
+
+Insert sample courses, assessments and staff accounts into MongoDB:
 
 ```powershell
 npm.cmd run seed
+```
+
+Start the backend:
+
+```powershell
 npm.cmd run dev
 ```
 
-Health: http://localhost:5000/api/health . Seed is idempotent and does not overwrite existing staff passwords. It creates 14 example courses, 3 quizzes, taxonomy and two staff accounts. Sample course links are public learning resources, not an integrated course provider catalog.
+Backend health check:
 
-**Terminal 3 — Frontend**
+http://localhost:5000/api/health
+
+### Step 5: Start the Frontend (Terminal 3)
+
+Open another terminal from the project root:
 
 ```powershell
 cd frontend
@@ -69,70 +217,217 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-Open http://localhost:5173 . Keep all three terminals running. If a port is occupied, update both its service and any corresponding URL in the environment files. For Linux/macOS, use `python3 -m venv .venv`, `.venv/bin/python`, `cp` and `npm` instead of the Windows equivalents.
+### Step 6: Open the Application
 
-## Demo accounts and workflow
+Visit:
 
-Register a learner with any unused email and strong password, e.g. `Student@12345`. Public signup creates learner accounts only, to avoid privilege escalation. Default local staff accounts (from `.env.example`):
+http://localhost:5173
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@learnpath.local | Admin@12345 |
-| Course manager | manager@learnpath.local | Manager@12345 |
+Keep all three terminals running simultaneously.
 
-These are deliberately public demo credentials. Never use them in production. Change the seed values before the first seed for any shared deployment.
+## 🌐 Application URLs
 
-Learner: register → My profile → choose Full Stack Developer and select existing skills → save → Overview / Learning path → start prerequisites → mark completed → review refreshed recommendations. Take an assessment and give feedback to change recommendations. Explore courses supports filters and comparison. The application tracks self-reported learning, not verified certification.
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:5000 |
+| Backend Health | http://localhost:5000/api/health |
+| AI Engine | http://127.0.0.1:8000 |
+| AI Health | http://127.0.0.1:8000/health |
+| Swagger Documentation | http://127.0.0.1:8000/docs |
 
-Admin: sign in → Manage courses → add/edit/delete courses → Manage quizzes → create quiz → Manage users → activate/deactivate or assign roles → Taxonomy → Admin dashboard → export CSV. Manager can manage courses and quizzes only.
+## 🔐 Demo Login Credentials
 
-## AI methodology
+### Administrator
 
-The Python service calculates binary-vector cosine similarity over course skills and the learner's target skill gaps. The score uses 65% gap similarity, 25% target similarity, a 10% interest match bonus and bounded skill preference adjustments derived from accepted/rejected recommendations. Scores are clipped to [0,1]; they are relevance scores, not calibrated probabilities. A recursive prerequisite resolver orders courses, avoids cycles and reports missing catalog coverage. Completed courses and assessment proficiency (70% threshold) affect recommendations. No trained neural model, external LLM or paid service is claimed. The algorithm weights are implementation choices for SRS TBD-01.
+- Email: admin@learnpath.local
+- Password: Admin@12345
 
-## Project structure
+### Course Manager
 
-```text
-LearnPath-AI/
-  frontend/       React UI, Vite configuration and styling
-  backend/        Express routes, Mongoose models, catalog and seed
-  ai-engine/      FastAPI service and recommendation tests
-  docs/           API reference, SRS traceability and manual tests
-  .vscode/        Extension recommendations
-  .gitignore      Excludes credentials and dependencies
-  README.md       This guide
-```
+- Email: manager@learnpath.local
+- Password: Manager@12345
 
-## API and testing
+### Student
 
-See [API reference](docs/API.md), [Postman collection](docs/LearnPath.postman_collection.json), [manual test plan](docs/TESTING.md), and [SRS coverage](docs/SRS-COVERAGE.md). For Python tests, from `ai-engine` with dependencies installed:
+Create a new account using the registration page.
+
+These credentials are intended only for local demonstrations. Change them before deploying the application publicly.
+
+## 🧠 How the AI Recommendation Engine Works
+
+The recommendation engine uses content-based filtering, cosine similarity, prerequisite checking and feedback-based preference adjustments.
+
+### Recommendation Workflow
+
+1. Collect learner profile information.
+2. Identify existing skills.
+3. Identify the learner's target career.
+4. Calculate missing skills.
+5. Match missing skills with available courses.
+6. Calculate course relevance scores.
+7. Check course prerequisites.
+8. Rank relevant courses.
+9. Generate a personalized learning path.
+10. Update recommendations using progress and feedback.
+
+### Cosine Similarity
+
+Cosine similarity measures the similarity between learner skill requirements and course skill vectors.
+
+The recommendation scoring algorithm combines:
+
+- 65% skill-gap similarity
+- 25% target-skill similarity
+- 10% interest-matching bonus
+- Additional bounded feedback-based adjustments
+
+The engine operates locally without requiring a paid AI API or external large language model.
+
+## 🎯 Supported Career Paths
+
+- Full Stack Developer
+- Frontend Developer
+- Backend Developer
+- Data Scientist
+- AI Engineer
+
+## 👥 User Roles
+
+| Feature | Learner | Course Manager | Admin |
+|---|---|---|---|
+| View courses | Yes | Yes | Yes |
+| Personalized recommendations | Yes | — | — |
+| Take assessments | Yes | — | — |
+| Track learning progress | Yes | — | — |
+| Provide feedback | Yes | — | — |
+| Manage courses | No | Yes | Yes |
+| Manage assessments | No | Yes | Yes |
+| Manage users | No | No | Yes |
+| Manage taxonomy | No | No | Yes |
+| Generate administrative reports | No | No | Yes |
+
+## 🗄️ Database
+
+MongoDB is used to store application data, including:
+
+- User accounts
+- Learner profiles
+- Skills and interests
+- Course information
+- Course prerequisites
+- Assessments and results
+- Learning progress
+- Recommendation feedback
+
+The database is accessed using Mongoose ODM.
+
+## 🔌 API Documentation
+
+The backend provides REST APIs for authentication, profiles, course management, assessments, recommendations, progress tracking, feedback and administration.
+
+For complete API details, refer to:
+
+- [API Documentation](docs/API.md)
+- [Postman Collection](docs/LearnPath.postman_collection.json)
+- [AI Engine Swagger Documentation](http://127.0.0.1:8000/docs)
+
+## 🧪 Testing
+
+### Python AI Engine Tests
+
+From the ai-engine directory:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v
 ```
 
-Frontend production build: `cd frontend` then `npm.cmd run build`. Backend syntax check: `cd backend` then `node --check server.js`. To test API in Thunder Client, login, copy token, select Bearer authentication, and call `/api/me` or `/api/recommendations`.
+### Backend Syntax Testing
 
-## Forgot password
-
-Configure SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM and CLIENT_URL in backend/.env to send reset links. Without SMTP this feature returns a clear configuration error. Never commit email credentials.
-
-## Push to GitHub
-
-Create a new **empty** repository called `learnpath-ai` at https://github.com/new (do not initialize it with another README). From the project root:
+From the backend directory:
 
 ```powershell
-git init
-git add .
-git status
-git commit -m "Initial commit: LearnPath AI portal"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/learnpath-ai.git
-git push -u origin main
+node --check server.js
 ```
 
-Replace YOUR_USERNAME with your actual GitHub username. If Git asks for identity, use `git config user.name "Your Name"` and `git config user.email "your-email"`. Authenticate using the browser/Git Credential Manager. Check that `.env` is not staged before committing. Keep private if institutional rules require it.
+### Frontend Production Build
 
-## Deployment and limitations
+From the frontend directory:
 
-This is a local academic implementation, not a production-certified system. Deploy the Vite build to a static host, Express and FastAPI as separate services, and MongoDB to a managed cluster; configure URLs, CORS, HTTPS, secrets and backups. The SRS latency, 500-user concurrency, WCAG compliance, uptime, backup recovery and full ACID guarantees have not been independently verified. JWT expires 24 hours after issue rather than rolling inactivity. Quiz timer is client-side. Skill coverage is used for progress, not a frozen original-path course percentage. See SRS coverage for other partial items. No third-party course catalog integration is enabled.
+```powershell
+npm.cmd run build
+```
+
+Additional testing documentation is available in [TESTING.md](docs/TESTING.md).
+
+## 🔒 Security Features
+
+- JWT-based authentication
+- bcrypt password hashing
+- Role-based authorization
+- Backend input validation
+- Password complexity validation
+- Protected REST API endpoints
+- Environment variables for sensitive configuration
+- Restricted public account registration
+
+Never commit `.env` files, JWT secrets, database passwords or SMTP credentials to GitHub.
+
+Password reset email functionality requires SMTP configuration.
+
+## 📸 Project Screenshots
+
+Screenshots of the following modules can be added after local testing:
+
+- Login Page
+- Registration Page
+- Learner Dashboard
+- AI Course Recommendations
+- Personalized Learning Path
+- Skill Assessment
+- Progress Dashboard
+- Administrator Dashboard
+- Course Management
+
+## 📋 Project Status
+
+This project is an academic implementation based on the Software Requirements Specification.
+
+Production-level performance, concurrency, uptime, accessibility compliance, automated backups and security certification have not been fully verified.
+
+Refer to [SRS Coverage](docs/SRS-COVERAGE.md) for implementation details and limitations.
+
+## 🔮 Future Enhancements
+
+- Integration with external course providers
+- Advanced machine learning recommendation models
+- AI-powered learning assistant
+- Collaborative filtering
+- Automated certificate tracking
+- Cloud deployment
+- Advanced learner analytics
+- Mobile application
+
+## 👨‍💻 Author
+
+**Om Prakash Yadav**
+
+- B.Tech — Computer Science and Engineering
+- KIET Group of Institutions
+- Full Stack Development and Artificial Intelligence
+
+## 🙏 Acknowledgements
+
+- React.js
+- Node.js
+- Express.js
+- MongoDB
+- FastAPI
+- Python
+- KIET Group of Institutions
+
+---
+
+⭐ If you find this project useful, consider starring the repository.
+
+**LearnPath AI — Learn Smarter, Build Skills, Achieve Your Career Goals.**
