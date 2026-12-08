@@ -68,3 +68,53 @@ def health():
 @app.post('/recommend')
 def recommend(data: Input):
     return rank(data)
+
+
+# ---------------- Career discovery (SRS 4.2) ----------------
+class DiscoverInput(BaseModel):
+    careers: list[dict]
+    known: list[str] = Field(default_factory=list)
+    interests: list[str] = Field(default_factory=list)
+    answers: list[list[str]] = Field(default_factory=list)  # tag list per answered question
+    branch: str = ''
+
+DISCOVER_WEIGHTS = {'skills': .40, 'interests': .30, 'quiz': .30}
+
+def discover(data):
+    """Rank careers. Branch is NOT a scoring input (no branch -> career assumption);
+    it is only used to flag cross-branch suggestions."""
+    known = {s.lower() for s in data.known}
+    interests = {s.lower() for s in data.interests}
+    answers = [{t.lower() for t in a} for a in data.answers]
+    active = {k: w for k, w in DISCOVER_WEIGHTS.items()
+              if (k == 'skills' and known) or (k == 'interests' and interests) or (k == 'quiz' and answers)}
+    total = sum(active.values())
+    out = []
+    for c in data.careers:
+        req = {s.lower() for s in c.get('skills', [])}
+        tags = {t.lower() for t in c.get('tags', [])}
+        parts = {
+            'skills': len(known & req) / len(req) if req else 0,
+            'interests': min(1, len(interests & (tags | req)) / 2),
+            'quiz': sum(1 for a in answers if a & tags) / len(answers) if answers else 0,
+        }
+        score = sum(parts[k] * w for k, w in active.items()) / total if total else 0
+        have = [s for s in c.get('skills', []) if s.lower() in known]
+        reasons = []
+        if have: reasons.append('you already know ' + ', '.join(have))
+        if parts['quiz'] >= .5: reasons.append('your questionnaire answers fit this field')
+        if parts['interests'] > 0: reasons.append('it matches your interests')
+        branches = {b.lower() for b in c.get('branches', [])}
+        cross = bool(data.branch) and bool(branches) and data.branch.lower() not in branches
+        out.append({
+            'name': c['name'], 'domain': c.get('domain', ''), 'description': c.get('description', ''),
+            'score': round(score, 3), 'crossBranch': cross,
+            'skills': c.get('skills', []), 'missing': [s for s in c.get('skills', []) if s.lower() not in known],
+            'reason': ('Good fit because ' + '; '.join(reasons)) if reasons else 'Answer the questionnaire or add skills/interests for a better match',
+        })
+    out.sort(key=lambda x: (-x['score'], x['name']))
+    return {'careers': out}
+
+@app.post('/discover')
+def discover_endpoint(data: DiscoverInput):
+    return discover(data)
